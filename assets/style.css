@@ -51,6 +51,14 @@ details { border-top: 1px solid var(--line); padding: 14px 0; }
 details:first-of-type { border-top: 0; padding-top: 0; }
 summary { cursor: pointer; font-weight: 600; }
 details p, details ul { color: var(--secondary); margin: 8px 0 0; }
+/* Screenshots: a row of four, or a strip that scrolls sideways on a phone. Tap one to see it full size */
+.shots { list-style: none; counter-reset: shot; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; margin: 16px 0 4px; padding: 0; }
+.shots li { counter-increment: shot; font-size: 14px; line-height: 1.4; color: var(--secondary); }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; }
+.shots li:not(:only-child) span::before { content: counter(shot) ". "; font-weight: 600; color: var(--accent); }
+@media (max-width: 600px) {
+  .shots { grid-auto-columns: 180px; overflow-x: auto; margin-right: -24px; padding-right: 24px; }
+}
 .note { font-size: 14px; color: var(--secondary); }
 
 footer { padding: 32px 0 48px; font-size: 14px; color: var(--secondary); }
